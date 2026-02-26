@@ -1,0 +1,297 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #0a0a0a;
+    color: #00ff00;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #00cc00;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+.game-area {
+    background-color: #111;
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+}
+
+.password-input-container {
+    margin-bottom: 30px;
+}
+
+.password-input-container label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #00ff00;
+}
+
+#password {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #0a0a0a;
+    border: 2px solid #00ff00;
+    border-radius: 4px;
+    color: #00ff00;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#password:focus {
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+    border-color: #00ff00;
+}
+
+#password::placeholder {
+    color: #004400;
+}
+
+.attempts {
+    margin-top: 10px;
+    text-align: right;
+    color: #00aa00;
+    font-size: 0.9rem;
+}
+
+.rules-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule {
+    background-color: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.rule.active {
+    border-color: #00ff00;
+    background-color: #001100;
+}
+
+.rule.satisfied {
+    border-color: #00ff00;
+    background-color: #002200;
+}
+
+.rule-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.rule.active .rule-number {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.rule.satisfied .rule-number {
+    background-color: #00ff00;
+    color: #000;
+}
+
+.rule-text {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.rule-status {
+    font-size: 1.5rem;
+    width: 30px;
+    text-align: center;
+}
+
+.rule.satisfied .rule-status::after {
+    content: "✓";
+    color: #00ff00;
+}
+
+.rule:not(.satisfied) .rule-status::after {
+    content: "○";
+    color: #333;
+}
+
+.rule.active:not(.satisfied) .rule-status::after {
+    content: "○";
+    color: #00aa00;
+}
+
+.win-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.win-modal.show {
+    display: flex;
+}
+
+.win-content {
+    background-color: #111;
+    border: 3px solid #00ff00;
+    border-radius: 12px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 255, 0, 0.5);
+    max-width: 500px;
+    width: 90%;
+}
+
+.win-content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.win-content p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.final-password {
+    background-color: #0a0a0a;
+    border: 1px solid #00ff00;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    word-break: break-all;
+    color: #00ff00;
+    margin: 20px 0;
+}
+
+.final-attempts {
+    color: #00aa00;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+#restart-btn {
+    background-color: #00ff00;
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#restart-btn:hover {
+    background-color: #00cc00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #004400;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #00aa00;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #00ff00;
+    text-decoration: underline;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc00;
+}
+
+/* Blinking cursor effect */
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .game-area {
+        padding: 20px;
+    }
+    
+    .rule {
+        padding: 12px 15px;
+    }
+    
+    .win-content {
+        padding: 30px;
+    }
+}

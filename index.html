@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Password Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 THE PASSWORD GAME</h1>
+            <p class="subtitle">Can you create the perfect password?</p>
+        </header>
+
+        <div class="game-area">
+            <div class="password-input-container">
+                <label for="password">Enter your password:</label>
+                <input type="text" id="password" autocomplete="off" placeholder="Type your password...">
+                <div class="attempts">Attempts: <span id="attempt-count">0</span></div>
+            </div>
+
+            <div class="rules-container" id="rules-container">
+                <!-- Rules will be dynamically added here -->
+            </div>
+        </div>
+
+        <div class="win-modal" id="win-modal">
+            <div class="win-content">
+                <h2>🎉 CONGRATULATIONS!</h2>
+                <p>You've created the perfect password!</p>
+                <p class="final-password" id="final-password"></p>
+                <p class="final-attempts">It took you <span id="final-attempt-count"></span> attempts</p>
+                <button id="restart-btn">Play Again</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Inspired by <a href="https://neal.fun/password-game/" target="_blank">The Password Game</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
